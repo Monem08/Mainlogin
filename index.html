@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopihub — Premium Shopping Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-0WlZ8G8G1dF8B7CyH8Vw4L1kkuz1z4N4NQO1+eD+0i7C41cCzY8q6f5m8G7Q0m4l+EN+rfVv5iT5dO0S7vZ3rA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --accent: #5b6cff;
+      --accent-600: #3c4cff;
+      --soft-neutral: #f6f7fb;
+      --text-primary: #1d1e25;
+      --text-secondary: #5b5f73;
+      --border: #e3e5ef;
+      --shadow: 0 18px 40px rgba(20, 25, 50, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      color: var(--text-primary);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.6rem, 1.1rem + 1vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .announcement {
+      background: var(--text-primary);
+      color: #fff;
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+
+    .announcement span {
+      margin: 0 0.6rem;
+      opacity: 0.9;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      transition: box-shadow 0.3s ease, border-bottom 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      border-bottom-color: var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 1.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .icon-button {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0.6rem 0.7rem;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .icon-button:hover,
+    .icon-button:focus {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 10px 18px rgba(91, 108, 255, 0.18);
+    }
+
+    .badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      padding: 0.15rem 0.35rem;
+    }
+
+    .btn {
+      border: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 16px 28px rgba(91, 108, 255, 0.28);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background: var(--accent-600);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--soft-neutral);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus {
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: min(78vw, 320px);
+      background: #fff;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 4rem 0 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.4rem, 1.8rem + 2vw, 3.8rem);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .collage {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .collage-card {
+      background: linear-gradient(135deg, rgba(91, 108, 255, 0.2), rgba(91, 108, 255, 0.05));
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      min-height: 160px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(91, 108, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .collage-card:nth-child(2) {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.15), rgba(30, 41, 59, 0.05));
+    }
+
+    .collage-card:nth-child(3) {
+      background: linear-gradient(135deg, rgba(255, 196, 0, 0.2), rgba(255, 196, 0, 0.05));
+    }
+
+    .collage-card:nth-child(4) {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(14, 165, 233, 0.06));
+    }
+
+    .collage-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #fff;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      box-shadow: 0 12px 20px rgba(15, 23, 42, 0.1);
+    }
+
+    .collage-metric {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .category-card,
+    .feature-card,
+    .review-card,
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .category-card:hover,
+    .category-card:focus-within {
+      transform: translateY(-6px);
+      border-color: rgba(91, 108, 255, 0.6);
+      box-shadow: 0 18px 28px rgba(91, 108, 255, 0.15);
+    }
+
+    .category-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--soft-neutral);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .product-section {
+      background: var(--soft-neutral);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .chip.active,
+    .chip:hover,
+    .chip:focus {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .product-image {
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(91, 108, 255, 0.25), rgba(91, 108, 255, 0.05));
+      min-height: 140px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      top: -30px;
+      right: -30px;
+    }
+
+    .product-title {
+      font-weight: 600;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stars {
+      color: #f5a524;
+      font-size: 0.85rem;
+    }
+
+    .deal-banner {
+      background: linear-gradient(120deg, rgba(91, 108, 255, 0.2), rgba(91, 108, 255, 0.05));
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      border: 1px solid rgba(91, 108, 255, 0.2);
+    }
+
+    .deal-countdown {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .feature-card {
+      background: #fff;
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .feature-card i {
+      color: var(--accent);
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .reviews {
+      background: var(--soft-neutral);
+    }
+
+    .review-card.highlight {
+      border: 2px solid var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px rgba(91, 108, 255, 0.18);
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      background: rgba(91, 108, 255, 0.15);
+      color: var(--accent);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .newsletter {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      box-shadow: 0 20px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .newsletter form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .newsletter input {
+      flex: 1 1 240px;
+      padding: 0.85rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      outline: none;
+    }
+
+    .newsletter input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(91, 108, 255, 0.15);
+    }
+
+    .form-message {
+      color: #d14343;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--text-primary);
+      color: #fff;
+      padding: 0.9rem 1.2rem;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.3s ease;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: var(--text-secondary);
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      margin-top: 0.6rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5f5;
+      padding: 3rem 0 2rem;
+    }
+
+    footer h4 {
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #94a3c8;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .socials a {
+      background: rgba(255, 255, 255, 0.12);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .deal-banner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .newsletter {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .nav-actions .btn-primary {
+        display: none;
+      }
+
+      .toast {
+        right: 1rem;
+        left: 1rem;
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(91, 108, 255, 0.4);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement" role="region" aria-label="Announcement">
+    Free shipping on orders over $49 <span>•</span> New drops weekly <span>•</span> Premium rewards program
+  </div>
+
+  <!-- Header -->
+  <header id="site-header">
+    <div class="container nav">
+      <a class="logo" href="#home">Shopihub</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#deals">Deals</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="icon-button" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="badge">3</span>
+        </button>
+        <button class="btn btn-primary">Shop Now</button>
+        <button class="mobile-toggle" id="open-drawer" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Mobile menu">
+    <button class="btn btn-ghost" id="close-drawer"><i class="fa-solid fa-xmark"></i> Close</button>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#deals">Deals</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn btn-primary" style="margin-top:2rem;">Shop Now</button>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="hero section" id="home">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <h1>Premium essentials, delivered with startup-level speed.</h1>
+        <p>Shopihub curates modern lifestyle favorites with clean design, verified quality, and deliveries that feel effortless.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary">Shop Now</button>
+          <button class="btn btn-secondary">Explore Deals</button>
+        </div>
+        <div class="trust-row">
+          <span><i class="fa-solid fa-shield"></i> Secure Checkout</span>
+          <span><i class="fa-solid fa-truck-fast"></i> Fast Delivery</span>
+          <span><i class="fa-solid fa-arrow-rotate-left"></i> Easy Returns</span>
+        </div>
+      </div>
+      <div class="collage reveal">
+        <div class="collage-card">
+          <span class="collage-tag"><i class="fa-solid fa-bolt"></i> New In</span>
+          <div>
+            <div class="collage-metric">$129</div>
+            <small>Wireless audio set</small>
+          </div>
+        </div>
+        <div class="collage-card">
+          <span class="collage-tag"><i class="fa-solid fa-star"></i> Best Seller</span>
+          <div>
+            <div class="collage-metric">4.9/5</div>
+            <small>Ergo smart desk</small>
+          </div>
+        </div>
+        <div class="collage-card">
+          <span class="collage-tag"><i class="fa-solid fa-crown"></i> Premium</span>
+          <div>
+            <div class="collage-metric">$249</div>
+            <small>Travel-ready kit</small>
+          </div>
+        </div>
+        <div class="collage-card">
+          <span class="collage-tag"><i class="fa-solid fa-sparkles"></i> Fresh Drop</span>
+          <div>
+            <div class="collage-metric">48h</div>
+            <small>Instant dispatch</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section class="section" id="categories">
+    <div class="container">
+      <h2 class="section-title reveal">Featured Categories</h2>
+      <p class="section-subtitle reveal">Curated collections to upgrade every corner of your day.</p>
+      <div class="grid-3">
+        <article class="category-card reveal">
+          <div class="category-icon"><i class="fa-solid fa-headphones"></i></div>
+          <h3>Audio & Tech</h3>
+          <p>Immersive sound gear and sleek everyday tech.</p>
+        </article>
+        <article class="category-card reveal">
+          <div class="category-icon"><i class="fa-solid fa-couch"></i></div>
+          <h3>Home Comfort</h3>
+          <p>Soft textures, smart lighting, and calm spaces.</p>
+        </article>
+        <article class="category-card reveal">
+          <div class="category-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+          <h3>Travel Ready</h3>
+          <p>Minimalist bags and accessories built to move.</p>
+        </article>
+        <article class="category-card reveal">
+          <div class="category-icon"><i class="fa-solid fa-shirt"></i></div>
+          <h3>Style Staples</h3>
+          <p>Timeless pieces for effortless everyday looks.</p>
+        </article>
+        <article class="category-card reveal">
+          <div class="category-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <h3>Fitness Flow</h3>
+          <p>Wellness essentials that keep you energized.</p>
+        </article>
+        <article class="category-card reveal">
+          <div class="category-icon"><i class="fa-solid fa-gift"></i></div>
+          <h3>Gifting</h3>
+          <p>Thoughtful picks for moments worth celebrating.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="section product-section" id="products">
+    <div class="container">
+      <h2 class="section-title reveal">Trending Products</h2>
+      <p class="section-subtitle reveal">Premium picks updated daily by our buyers.</p>
+      <div class="chip-group" role="tablist">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="new">New</button>
+        <button class="chip" data-filter="popular">Popular</button>
+        <button class="chip" data-filter="discount">Discount</button>
+      </div>
+      <div class="grid-4" id="product-grid">
+        <article class="product-card reveal" data-category="new popular">
+          <div class="product-image">
+            <span class="collage-tag">Neo Headset</span>
+          </div>
+          <div>
+            <h4 class="product-title">Neo Wireless Headset</h4>
+            <div class="price-row">
+              <span>$149</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> 4.9</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary">Add to cart</button>
+        </article>
+        <article class="product-card reveal" data-category="popular">
+          <div class="product-image">
+            <span class="collage-tag">Aura Lamp</span>
+          </div>
+          <div>
+            <h4 class="product-title">Aura Mood Lamp</h4>
+            <div class="price-row">
+              <span>$89</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> 4.7</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary">Add to cart</button>
+        </article>
+        <article class="product-card reveal" data-category="discount">
+          <div class="product-image">
+            <span class="collage-tag">Flow Bottle</span>
+          </div>
+          <div>
+            <h4 class="product-title">Flow Thermal Bottle</h4>
+            <div class="price-row">
+              <span>$38</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> 4.6</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary">Add to cart</button>
+        </article>
+        <article class="product-card reveal" data-category="new">
+          <div class="product-image">
+            <span class="collage-tag">Cloud Knit</span>
+          </div>
+          <div>
+            <h4 class="product-title">Cloud Knit Throw</h4>
+            <div class="price-row">
+              <span>$96</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> 4.8</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary">Add to cart</button>
+        </article>
+        <article class="product-card reveal" data-category="popular discount">
+          <div class="product-image">
+            <span class="collage-tag">Jet Pack</span>
+          </div>
+          <div>
+            <h4 class="product-title">Jet Travel Backpack</h4>
+            <div class="price-row">
+              <span>$118</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> 4.9</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary">Add to cart</button>
+        </article>
+        <article class="product-card reveal" data-category="new">
+          <div class="product-image">
+            <span class="collage-tag">Pulse Band</span>
+          </div>
+          <div>
+            <h4 class="product-title">Pulse Smart Band</h4>
+            <div class="price-row">
+              <span>$72</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> 4.5</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary">Add to cart</button>
+        </article>
+        <article class="product-card reveal" data-category="popular">
+          <div class="product-image">
+            <span class="collage-tag">Vista Frame</span>
+          </div>
+          <div>
+            <h4 class="product-title">Vista Photo Frame</h4>
+            <div class="price-row">
+              <span>$64</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> 4.8</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary">Add to cart</button>
+        </article>
+        <article class="product-card reveal" data-category="discount">
+          <div class="product-image">
+            <span class="collage-tag">Zen Pillow</span>
+          </div>
+          <div>
+            <h4 class="product-title">Zen Memory Pillow</h4>
+            <div class="price-row">
+              <span>$52</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> 4.7</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary">Add to cart</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deals Banner -->
+  <section class="section" id="deals">
+    <div class="container deal-banner reveal">
+      <div>
+        <h2 class="section-title">Weekend Flash Deal</h2>
+        <p class="section-subtitle">Save up to 30% on premium tech bundles. Limited quantities in stock.</p>
+      </div>
+      <div>
+        <div class="deal-countdown" id="deal-timer">Deal ends in 02:14:59</div>
+        <button class="btn btn-primary" style="margin-top:1rem;">Grab Deal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Shopihub -->
+  <section class="section" id="why">
+    <div class="container">
+      <h2 class="section-title reveal">Why Shopihub</h2>
+      <p class="section-subtitle reveal">We blend premium products with a frictionless shopping journey.</p>
+      <div class="grid-3">
+        <article class="feature-card reveal">
+          <i class="fa-solid fa-truck-fast"></i>
+          <h3>48-hour delivery</h3>
+          <p>Express routes in major cities, with live tracking for every order.</p>
+        </article>
+        <article class="feature-card reveal">
+          <i class="fa-solid fa-rotate-left"></i>
+          <h3>Easy returns</h3>
+          <p>14-day returns with instant credit, no paperwork required.</p>
+        </article>
+        <article class="feature-card reveal">
+          <i class="fa-solid fa-medal"></i>
+          <h3>Quality assured</h3>
+          <p>Every item is vetted by our in-house product team.</p>
+        </article>
+        <article class="feature-card reveal">
+          <i class="fa-solid fa-headset"></i>
+          <h3>Human support</h3>
+          <p>Real advisors on chat, email, and phone every day.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <h2 class="section-title reveal">Loved by modern shoppers</h2>
+      <p class="section-subtitle reveal">Thousands of customers trust Shopihub for premium essentials.</p>
+      <div class="grid-3">
+        <article class="review-card highlight reveal">
+          <div class="review-header">
+            <div class="avatar">AR</div>
+            <div>
+              <strong>Amelia Ross</strong>
+              <div class="stars"><i class="fa-solid fa-star"></i> 5.0</div>
+            </div>
+          </div>
+          <p>“Everything arrived beautifully packaged. The quality feels boutique-level.”</p>
+        </article>
+        <article class="review-card reveal">
+          <div class="review-header">
+            <div class="avatar">JT</div>
+            <div>
+              <strong>Jordan Tate</strong>
+              <div class="stars"><i class="fa-solid fa-star"></i> 4.8</div>
+            </div>
+          </div>
+          <p>“Fast shipping and the support team helped me swap sizes in minutes.”</p>
+        </article>
+        <article class="review-card reveal">
+          <div class="review-header">
+            <div class="avatar">MS</div>
+            <div>
+              <strong>Maya Singh</strong>
+              <div class="stars"><i class="fa-solid fa-star"></i> 4.9</div>
+            </div>
+          </div>
+          <p>“Shopihub makes it easy to find premium essentials without the guesswork.”</p>
+        </article>
+        <article class="review-card reveal">
+          <div class="review-header">
+            <div class="avatar">LW</div>
+            <div>
+              <strong>Leo Walker</strong>
+              <div class="stars"><i class="fa-solid fa-star"></i> 4.7</div>
+            </div>
+          </div>
+          <p>“The curated bundles are a real time saver. Great value for the price.”</p>
+        </article>
+        <article class="review-card reveal">
+          <div class="review-header">
+            <div class="avatar">CK</div>
+            <div>
+              <strong>Chloe Kim</strong>
+              <div class="stars"><i class="fa-solid fa-star"></i> 4.8</div>
+            </div>
+          </div>
+          <p>“The checkout is smooth and I loved the packaging details.”</p>
+        </article>
+        <article class="review-card reveal">
+          <div class="review-header">
+            <div class="avatar">DA</div>
+            <div>
+              <strong>David Alvarez</strong>
+              <div class="stars"><i class="fa-solid fa-star"></i> 4.9</div>
+            </div>
+          </div>
+          <p>“The product quality exceeded expectations. Will reorder soon.”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section" id="newsletter">
+    <div class="container newsletter reveal">
+      <div>
+        <h2 class="section-title">Join the Shopihub insider list</h2>
+        <p class="section-subtitle">Exclusive drops, early deals, and lifestyle guides delivered weekly.</p>
+      </div>
+      <div>
+        <form id="newsletter-form" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" type="email" name="email" placeholder="Enter your email" aria-label="Email address" required />
+          <button class="btn btn-primary" type="submit">Notify me</button>
+        </form>
+        <div class="form-message" id="form-message" role="alert" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="section-title reveal">Frequently Asked Questions</h2>
+      <p class="section-subtitle reveal">Short answers to keep shopping simple.</p>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <div class="faq-question">What makes Shopihub premium? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">We partner with vetted makers and test every product for longevity, design, and performance.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">How fast is delivery? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">Standard delivery is 2–4 business days, with express options in select cities.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">Can I return items? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">Yes. Returns are free within 14 days, with instant store credit or refunds.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">Do you offer member perks? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">Shopihub members unlock early access, bonus rewards, and curated bundles.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">Is checkout secure? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">All payments are encrypted and we partner with trusted payment providers.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">How do I contact support? <i class="fa-solid fa-plus"></i></div>
+          <div class="faq-answer">Reach us 7 days a week via chat, email, or phone for quick assistance.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Shopihub</h4>
+          <p>Premium essentials curated for modern living. Thoughtful design, fast delivery, and real support.</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="#categories">Categories</a></p>
+          <p><a href="#products">Trending</a></p>
+          <p><a href="#deals">Deals</a></p>
+          <p><a href="#reviews">Reviews</a></p>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <p>Help Center</p>
+          <p>Returns</p>
+          <p>Shipping</p>
+          <p>Account</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Email: hello@shopihub.com</p>
+          <p>Phone: (555) 208-9911</p>
+          <p>Mon–Sun: 9am–8pm</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2024 Shopihub. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Thanks for joining Shopihub!</div>
+
+  <script>
+    const header = document.getElementById("site-header");
+    const drawer = document.getElementById("drawer");
+    const drawerOverlay = document.getElementById("drawer-overlay");
+    const openDrawerBtn = document.getElementById("open-drawer");
+    const closeDrawerBtn = document.getElementById("close-drawer");
+    const chips = document.querySelectorAll(".chip");
+    const products = document.querySelectorAll(".product-card");
+    const dealTimer = document.getElementById("deal-timer");
+    const form = document.getElementById("newsletter-form");
+    const emailInput = document.getElementById("email");
+    const formMessage = document.getElementById("form-message");
+    const toast = document.getElementById("toast");
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    const toggleDrawer = (isOpen) => {
+      drawer.classList.toggle("open", isOpen);
+      drawerOverlay.classList.toggle("active", isOpen);
+    };
+
+    openDrawerBtn.addEventListener("click", () => toggleDrawer(true));
+    closeDrawerBtn.addEventListener("click", () => toggleDrawer(false));
+    drawerOverlay.addEventListener("click", () => toggleDrawer(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        toggleDrawer(false);
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((btn) => btn.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.dataset.filter;
+        products.forEach((product) => {
+          if (filter === "all" || product.dataset.category.includes(filter)) {
+            product.style.display = "flex";
+          } else {
+            product.style.display = "none";
+          }
+        });
+      });
+    });
+
+    const endTime = Date.now() + 1000 * 60 * 60 * 2 + 1000 * 60 * 14 + 1000 * 59;
+    const updateTimer = () => {
+      const diff = endTime - Date.now();
+      if (diff <= 0) {
+        dealTimer.textContent = "Deal ended. New drops soon!";
+        return;
+      }
+      const hours = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, "0");
+      const minutes = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      const seconds = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      dealTimer.textContent = `Deal ends in ${hours}:${minutes}:${seconds}`;
+    };
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const emailValue = emailInput.value.trim();
+      const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+      if (!isValid) {
+        formMessage.textContent = "Please enter a valid email address.";
+        return;
+      }
+      formMessage.textContent = "";
+      emailInput.value = "";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    });
+
+    faqItems.forEach((item) => {
+      const question = item.querySelector(".faq-question");
+      question.addEventListener("click", () => {
+        item.classList.toggle("open");
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const targetId = anchor.getAttribute("href");
+        const target = document.querySelector(targetId);
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth" });
+          toggleDrawer(false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
